@@ -6,6 +6,7 @@ if not MaxDps then return end
 local Assassination = {}
 
 function Rogue:Assassination()
+    if not MaxDps.IsSpellOnCooldown(1766, true) then MaxDps:GlowInteruptMidnight(1766) end --  Kick
     if (IsStealthed()) and not MaxDps.IsSpellOnCooldown(1833, true) then return 1833 end --  Cheap Shot
     if (IsStealthed() and not MaxDps.IsTrackedAuraActive(703)) and not MaxDps.IsSpellOnCooldown(703, true) then return 703 end --  Garrote
     if (MaxDps.Power("combo_points", false) >= 1 and not MaxDps.IsTrackedAuraActive(5171)) and not MaxDps.IsSpellOnCooldown(5171, true) then return 5171 end --  Slice and Dice
